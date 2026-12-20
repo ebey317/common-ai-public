@@ -1,0 +1,207 @@
+{
+  "_note": "Standards, as data. The code reads this file; it does not hardcode thresholds. Every rule carries a source so a rule can be challenged instead of silently obeyed. Change a value here and every module follows - no code edit. The values below are EXAMPLE DEFAULTS: replace them with your own.",
+  "_schema": "1.0",
+  "_updated": "2026-11-23",
+  "gates": {
+    "_note": "Hard stops. A posting that requires any of these does not get applied to by the system. It gets handed to the owner.",
+    "free_text_disclosure": {
+      "value": "hands_off",
+      "source": "the owner's standing rule",
+      "why": "A free-text personal disclosure is the applicant's own words. No system writes it."
+    },
+    "background_check_consent": {
+      "value": "hands_off",
+      "source": "the owner's standing rule",
+      "why": "Consent is an act by the applicant, not by a tool acting for them."
+    },
+    "drug_screen": {
+      "value": "allowed",
+      "source": "the owner's rules doc - not a hard stop"
+    },
+    "degree_claim": {
+      "value": "Claim only the credential you actually hold",
+      "source": "integrity rule",
+      "why": "An inflated degree is checkable and is a standard disqualifier."
+    }
+  },
+  "never_list_employers": {
+    "value": [
+      "Example Former Employer B",
+      "Example Former Employer A",
+      "Example Former Employer C"
+    ],
+    "source": "example",
+    "why": "Employers you will not apply to again. Blocks NEW applications only.",
+    "replacement": "${staffing_period} - contract and staffing block, undated by employer"
+  },
+  "pay": {
+    "_note": "Floors are gross hourly except dream, which is annual.",
+    "trade": {
+      "min_hourly": 20.0,
+      "source": "example default"
+    },
+    "adjacent": {
+      "min_hourly": 20.0,
+      "source": "example default"
+    },
+    "floor": {
+      "min_hourly": null,
+      "note": "same-day or weekly pay is the bar, not the rate",
+      "source": "example default"
+    },
+    "dream": {
+      "min_annual": 90000,
+      "source": "example default"
+    }
+  },
+  "commute_radius_miles": {
+    "trade": 40,
+    "adjacent": 40,
+    "floor": 20,
+    "dream": null,
+    "source": "example default"
+  },
+  "lifecycle": {
+    "check_days": {
+      "value": 90,
+      "source": "the owner: ninety-day check"
+    },
+    "expire_days": {
+      "value": 180,
+      "source": "the owner: jobs are good about six months, two checks"
+    },
+    "reapply_window_days": {
+      "value": 30,
+      "source": "the owner's rules doc do-not-reapply"
+    },
+    "per_bucket_per_run": {
+      "value": 3,
+      "source": "the owner: three of each, four buckets, twelve a month"
+    },
+    "rotate_each_week": {
+      "value": true,
+      "source": "the owner: one bucket rests each week"
+    },
+    "clock_runs_when_employed": {
+      "value": true,
+      "source": "the owner: employment never pauses the clock"
+    }
+  },
+  "resume": {
+    "min_tenure_days": {
+      "value": 90,
+      "source": "the owner: under 90 days does not go on the resume"
+    },
+    "short_stint": {
+      "value": "no dated entry; fold into the hands-on line",
+      "source": "the owner + skill"
+    },
+    "forms_require_full_history": {
+      "value": true,
+      "source": "omitting a job on a form is a disqualifier"
+    }
+  },
+  "email": {
+    "agent_readable": {
+      "value": "gmail",
+      "source": "the owner: this is the address the system reads"
+    },
+    "aol": {
+      "value": "read_by_explicit_instruction_only",
+      "source": "example",
+      "why": "Personal inbox. Reading it is a standing exception, not a default."
+    },
+    "never_apply_with": {
+      "value": [
+        "theuti_bey@outlook.com"
+      ],
+      "source": "unverified identity"
+    }
+  },
+  "answers_only_the_owner_gives": {
+    "value": [
+      "sensitive personal disclosure",
+      "WOTC/tax-credit legality question",
+      "salary expectation free text",
+      "why-are-you-leaving narrative"
+    ],
+    "source": "the owner's standing rule; skill pitfall on inflating durations"
+  },
+  "wellbeing": {
+    "idle_days": {
+      "value": 5,
+      "source": "the owner: nothing like being idle too long"
+    },
+    "health_limits_come_from_doctor": {
+      "value": true,
+      "source": "skill pitfall; the owner has kidney disease - nephrologist is the only source",
+      "why": "Never infer what is healthy for a condition. Plan inside the doctor's rules."
+    }
+  },
+  "cadence": {
+    "_note": "How often each layer runs. The product owns its own clock; the host only has to call pulse.py. Intervals in minutes.",
+    "suggest": {
+      "every_minutes": 360,
+      "source": "suggestive thinking should speak a few times a day, not once"
+    },
+    "ledger_age": {
+      "every_minutes": 1440,
+      "source": "aging moves in days"
+    },
+    "token_watch": {
+      "every_minutes": 360,
+      "source": "warn 2 days before the 7-day Testing cap, so check far more often than that"
+    },
+    "email_triage": {
+      "every_minutes": 180,
+      "source": "the owner's standing order: every 3 hours"
+    },
+    "drive_organize": {
+      "every_minutes": 10080,
+      "source": "weekly is enough for file hygiene"
+    },
+    "weekly_audit": {
+      "every_minutes": 10080,
+      "source": "Monday audit"
+    }
+  },
+  "layers": {
+    "_note": "Every layer defaults ON. Retiring one is a claim that its problem is gone, and it must be said in words. Retired layers are the measure of progress toward BO. Turning OFF costs a sentence; turning ON is free.",
+    "job_search": {
+      "runs_when": "not employed",
+      "retire_when": "employed 90 days",
+      "check": "employed_days",
+      "threshold_days": 90,
+      "requires_statement": "I have a job and I'm keeping it",
+      "state": "on"
+    },
+    "housing_search": {
+      "runs_when": "paying more than necessary for shelter",
+      "retire_when": "living situation is stable",
+      "check": null,
+      "requires_statement": "My living situation is stable",
+      "state": "on"
+    },
+    "grants": {
+      "runs_when": "money owed or available and not claimed",
+      "retire_when": "funded or no longer needed",
+      "check": null,
+      "requires_statement": "I am funded or I no longer need this",
+      "state": "on"
+    },
+    "spending_watch": {
+      "runs_when": "bills unrecorded, spending unmanaged",
+      "retire_when": "costs on record and running under income",
+      "check": "spend_on_record",
+      "requires_statement": "My costs are on record and I'm under my income",
+      "state": "on"
+    },
+    "wellbeing": {
+      "runs_when": "idle too long, habits unmanaged",
+      "retire_when": "stable routine, no prompting needed",
+      "check": null,
+      "requires_statement": "I have a routine and I don't need the prompts",
+      "state": "on"
+    }
+  }
+}

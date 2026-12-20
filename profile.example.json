@@ -1,0 +1,207 @@
+{
+  "_note": "EXAMPLE ONLY. Copy to profile.json and fill in your own details. profile.json is gitignored and never leaves your machine.",
+  "_schema": "v1 - common-use-ai",
+  "_created": "2026-01-01",
+  "_updated": "2026-01-01",
+  "rules": {
+    "min_tenure_days_for_resume": 90,
+    "short_stint_handling": "no dated entry; fold the work into the hands-on line without employer or tenure",
+    "resume_is_curated": true,
+    "application_forms_require_full_history": true
+  },
+  "personal": {
+    "full_name": "Your Name",
+    "phone": "(555) 555-5555",
+    "email": "you@example.com",
+    "address_line1": "123 Main St",
+    "city": "Your City",
+    "state": "ST",
+    "zip": "00000",
+    "github": "",
+    "website": ""
+  },
+  "domains": {
+    "trade": {
+      "label": "Example trade work",
+      "headline": "Example Headline - Skill One - Skill Two",
+      "summary": "One or two sentences about the work you do, in your own words.",
+      "certs": [
+        "Example certification (year - present)"
+      ],
+      "education": [
+        {
+          "school": "Example School",
+          "credential": "Example credential",
+          "year": 2000,
+          "city": "Your City, ST"
+        }
+      ],
+      "skills": [
+        "Example skill one",
+        "Example skill two"
+      ]
+    },
+    "tech": {
+      "label": "Example second field",
+      "headline": "Example Headline - Skill One - Skill Two",
+      "summary": "One or two sentences about this field.",
+      "skills": [
+        "Example skill one",
+        "Example skill two"
+      ],
+      "certs": [],
+      "projects": [
+        {
+          "name": "Example Project",
+          "period": "2026",
+          "points": [
+            "What it does and what you built."
+          ]
+        }
+      ]
+    }
+  },
+  "employment": [
+    {
+      "title": "Your Title",
+      "employer": "Example Employer",
+      "city": "Your City, ST",
+      "start": "2024-01",
+      "end": "2025-01",
+      "end_confirmed": true,
+      "domain": "trade",
+      "summary": "What you did there."
+    }
+  ],
+  "buckets": {
+    "dream": {
+      "label": "Reach",
+      "titles": [
+        "Example Title A",
+        "Example Title B"
+      ],
+      "salary_floor": 0,
+      "domain": "tech",
+      "remote_ok": true
+    },
+    "trade": {
+      "label": "Trade",
+      "titles": [
+        "Example Title C"
+      ],
+      "salary_floor": 0,
+      "domain": "trade",
+      "radius_miles": 40
+    },
+    "adjacent": {
+      "label": "Adjacent",
+      "titles": [
+        "Example Title D"
+      ],
+      "salary_floor": 0,
+      "domain": "trade",
+      "radius_miles": 40
+    },
+    "floor": {
+      "label": "Floor",
+      "titles": [
+        "Example Title E"
+      ],
+      "salary_floor": 0,
+      "domain": "trade",
+      "radius_miles": 20,
+      "same_day_apply": true
+    }
+  },
+  "inventory": {
+    "tools": [],
+    "budget": 0
+  },
+  "preferences": {
+    "job_type": "Full-time",
+    "hours_per_week": 40,
+    "start": "Immediately",
+    "salary_floor_annual": 0,
+    "willing_to_travel": "some",
+    "willing_to_relocate": false
+  },
+  "documents": {
+    "resume_pdf": "",
+    "resume_note": "No resume file yet. Generate one from this file."
+  },
+  "_needs_confirmation": [],
+  "staffing_period": {
+    "label": "Contract & Staffing Assignments",
+    "city": "Your City, ST",
+    "start": "2024-01-01",
+    "end": "2025-01-01",
+    "summary": "Short-term engagements through staffing agencies.",
+    "note": "Covers several short assignments without naming them."
+  },
+  "situation": {
+    "status": "unemployed",
+    "target_jobs": [
+      "Example job type one",
+      "Example job type two"
+    ],
+    "wont_do": [
+      "Example thing you will not do"
+    ],
+    "travel_miles": 25,
+    "pay_floor": 0
+  },
+  "assets": {
+    "vehicle": "",
+    "space": ""
+  },
+  "household": {
+    "adults": 0,
+    "children": ""
+  },
+  "health": {
+    "conditions": "",
+    "allergies": "",
+    "meal_goal": "",
+    "weekly_food_budget": ""
+  },
+  "spending": {
+    "recurring_costs": [
+      {
+        "label": "example cost",
+        "amount_monthly": 0,
+        "source": "you"
+      }
+    ],
+    "wardrobe_interest": "",
+    "wardrobe_budget": 0,
+    "_note": "Fill in only what you want the system to use."
+  },
+  "wellbeing": {
+    "bored_behavior": "",
+    "idle_days": 0
+  },
+  "_intake": {
+    "completed": "",
+    "note": "Written by intake.py. Employment history and buckets are edited directly."
+  },
+  "wardrobe": {
+    "_note": "Reference photos for styling. Local only, never uploaded.",
+    "photos": {
+      "full_body": {
+        "path": null,
+        "purpose": "silhouette - what fits, full length, plain background",
+        "added": null
+      },
+      "torso": {
+        "path": null,
+        "purpose": "shirt fit at shoulder and sleeve, waist up",
+        "added": null
+      },
+      "face": {
+        "path": null,
+        "purpose": "colour and contrast only - this picks the palette",
+        "added": null
+      }
+    }
+  }
+}
