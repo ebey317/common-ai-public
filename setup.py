@@ -31,7 +31,7 @@ REQUIRED = [
     "intake.py", "profile.py", "ledger.py", "suggest.py", "audit.py",
     "standards.py", "standards.json", "pulse.py", "graduation.py",
     "projects.py", "receipt.py", "vault.py", "workspace.py", "photos.py",
-    "sources.py", "profile.example.json",
+    "sources.py", "safe_write.py", "profile.example.json",
 ]
 
 ok_count = 0

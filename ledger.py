@@ -21,6 +21,9 @@ import sys
 from datetime import date, timedelta
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+import safe_write  # noqa: E402  (sibling module, same folder)
 LEDGER = os.path.join(HERE, "ledger.csv")
 
 BUCKETS = {
@@ -51,10 +54,7 @@ def load():
 
 
 def save(rows):
-    with open(LEDGER, "w", newline="", encoding="utf-8") as fh:
-        w = csv.DictWriter(fh, fieldnames=FIELDS)
-        w.writeheader()
-        w.writerows(rows)
+    safe_write.write_csv(LEDGER, FIELDS, rows)
 
 
 def next_id(rows):

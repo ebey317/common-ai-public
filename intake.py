@@ -25,6 +25,9 @@ import sys
 from datetime import date
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+import safe_write  # noqa: E402  (sibling module, same folder)
 STATE = os.path.join(HERE, "intake_state.json")
 PREFILL = os.path.join(HERE, "prefill.json")
 PROFILE = os.path.join(HERE, "profile.json")
@@ -154,8 +157,7 @@ def load_state():
 
 
 def save_state(st):
-    with open(STATE, "w", encoding="utf-8") as fh:
-        json.dump(st, fh, indent=2)
+    safe_write.write_json(STATE, st)
 
 
 def get_path(d, dotted):
@@ -319,8 +321,7 @@ def write_profile(answers):
     if sit.get("status") == "retired" and not sit.get("retired_note"):
         base.setdefault("rules", {})["skip_resume"] = True
 
-    with open(PROFILE, "w", encoding="utf-8") as fh:
-        json.dump(base, fh, indent=2, ensure_ascii=False)
+    safe_write.write_json(PROFILE, base, ensure_ascii=False)
     print("  Wrote %s" % PROFILE)
     return base
 
@@ -360,8 +361,7 @@ def template(path):
     """
     flat = _flat_questions()
     out = {q["k"]: "" for _, q in flat}
-    with open(path, "w", encoding="utf-8") as fh:
-        json.dump(out, fh, indent=2)
+    safe_write.write_json(path, out)
     print("  wrote %s with %d questions" % (path, len(out)))
     print("\n  Fill in what the person actually told you. Leave the rest blank.")
     print("  Then: python3 intake.py --answers %s\n" % path)

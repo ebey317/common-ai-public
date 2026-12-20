@@ -22,6 +22,9 @@ import urllib.error
 import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+import safe_write  # noqa: E402  (sibling module, same folder)
 PROFILE = os.path.join(HERE, "profile.json")
 PREFILL = os.path.join(HERE, "prefill.json")
 LEDGER = os.path.join(HERE, "ledger.csv")
@@ -175,8 +178,7 @@ def cmd_pull(args):
     except Exception as exc:
         notes.append("ai_query UNREADABLE: %s: %s" % (type(exc).__name__, exc))
 
-    with open(PREFILL, "w", encoding="utf-8") as fh:
-        json.dump(pre, fh, indent=2, ensure_ascii=False)
+    safe_write.write_json(PREFILL, pre, ensure_ascii=False)
 
     print("=" * 68)
     print("  PREFILL - %d answers found without asking" % len(pre))

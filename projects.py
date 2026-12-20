@@ -23,6 +23,9 @@ import sys
 from datetime import date
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+import safe_write  # noqa: E402  (sibling module, same folder)
 INV = os.path.join(HERE, "inventory.json")
 
 CATALOG = [
@@ -97,8 +100,7 @@ def load():
 
 
 def save(inv):
-    with open(INV, "w", encoding="utf-8") as fh:
-        json.dump(inv, fh, indent=2)
+    safe_write.write_json(INV, inv)
 
 
 def score(p, inv):

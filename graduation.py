@@ -29,6 +29,9 @@ import sys
 from datetime import date
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+import safe_write  # noqa: E402  (sibling module, same folder)
 STANDARDS = os.path.join(HERE, "standards.json")
 PROFILE = os.path.join(HERE, "profile.json")
 STATE = os.path.join(HERE, "layer_state.json")
@@ -43,8 +46,7 @@ def _json(path, default):
 
 
 def _save_state(state):
-    with open(STATE, "w", encoding="utf-8") as fh:
-        json.dump(state, fh, indent=2)
+    safe_write.write_json(STATE, state)
 
 
 def definitions():
